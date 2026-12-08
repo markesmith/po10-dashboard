@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power of 10 – Best performances by year</title>
+<style>
+  :root {
+    --bg: #faf9f7; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e6e3de;
+    --pb: #2f7d4a; --cur: rgba(0,0,0,.035); --link: #1f1e1c;
+    --ev-w: 7.6rem; --pb-w: 5rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a19; --panel: #242321; --fg: #f0eee9; --muted: #a29e96; --line: #3a3835; --pb: #6fcf8f; --cur: rgba(255,255,255,.04); --link: #f0eee9; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+  h1 { font: 400 1.9rem/1.15 Georgia, "Times New Roman", serif; margin: 0; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .profile { color: var(--fg); white-space: nowrap; text-underline-offset: 3px; }
+  .latest { margin: 14px 0 20px; }
+  .latest a { color: inherit; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+  table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; min-width: 100%; }
+  th, td { padding: 9px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  thead th { font-weight: 600; color: var(--muted); font-size: .8rem; background: var(--panel); }
+  .ev { text-align: left; position: sticky; left: 0; z-index: 2; background: var(--panel); width: var(--ev-w); min-width: var(--ev-w); max-width: var(--ev-w); font-weight: 600; }
+  .pbc { position: sticky; left: var(--ev-w); z-index: 2; background: var(--panel); min-width: var(--pb-w); border-right: 1px solid var(--line); font-weight: 600; }
+  td a { color: var(--link); text-decoration: none; border-bottom: 1px dotted var(--muted); }
+  td a:hover, td a:focus-visible { border-bottom-style: solid; }
+  td.is-pb a { color: var(--pb); font-weight: 600; }
+  .cur { background-image: linear-gradient(var(--cur), var(--cur)); }
+  .note { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+  .key { color: var(--pb); font-weight: 600; }
+  details { margin-top: 32px; }
+  summary { cursor: pointer; font-size: 1.1rem; font-weight: 600; }
+  select { margin: 12px 0; font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+  .list th, .list td { text-align: left; }
+  .list .t { text-align: right; }
+  .err { color: #c0392b; padding: 16px; }
+  footer { color: var(--muted); font-size: .8rem; margin-top: 28px; }
+  @media (max-width: 520px) {
+    :root { --ev-w: 7.1rem; --pb-w: 4.4rem; }
+    body { font-size: 14px; }
+    th, td { padding: 8px 9px; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="name">Power of 10</h1>
+      <p class="sub"><span id="club"></span> · Road running bests by year</p>
+    </div>
+    <a class="profile" id="profile" href="https://www.powerof10.uk/Home/Athlete/e4416253-e209-4dd4-8321-f2eeabde4825" target="_blank" rel="noopener">Open my Power of 10 profile ↗</a>
+  </header>
+
+  <p class="latest" id="latest">Loading results…</p>
+
+  <section class="card"><div class="scroll"><table id="matrix" aria-label="Best performance in each event by year"></table></div></section>
+  <p class="note"><span class="key">Green</span> marks the year a PB was set. Tap any time to open that race's results on Power of 10. Chip times are used where Power of 10 lists one, otherwise gun times. Scroll sideways for earlier years.</p>
+
+  <details>
+    <summary>All races in these events</summary>
+    <select id="filter" aria-label="Event"></select>
+    <div class="card"><div class="scroll"><table class="list" id="list" aria-label="All races"></table></div></div>
+  </details>
+
+  <footer id="updated"></footer>
+</main>
+
+<script>
+const EVENTS = ['parkrun', '5 km', '10 km', '10 mi', 'Half marathon', '20 mi', 'Marathon'];
+const el = (tag, props = {}, text) => { const e = document.createElement(tag); Object.assign(e, props); if (text != null) e.textContent = text; return e; };
+const safe = (u) => /^https?:\/\//.test(u || '');
+const when = (r) => { const d = new Date(r.date + ' UTC'); return isNaN(d) ? 0 : d.getTime(); };
+const raceLink = (r, text) => {
+  if (!r || !safe(r.results_url)) return document.createTextNode(text);
+  const a = el('a', { href: r.results_url, target: '_blank', rel: 'noopener', title: r.meeting + ', ' + r.date }, text);
+  a.setAttribute('aria-label', text + ', ' + r.meeting + ', ' + r.date);
+  return a;
+};
+
+function render(data) {
+  const rows = data.rows;
+  const a = data.athlete || {};
+  if (a.name) { document.getElementById('name').textContent = a.name; document.title = a.name + ' – Power of 10 bests by year'; }
+  if (a.club) document.getElementById('club').textContent = a.club;
+  if (safe(a.profile_url)) document.getElementById('profile').href = a.profile_url;
+
+  // latest
+  const latest = [...rows].sort((x, y) => when(y) - when(x))[0];
+  const lp = document.getElementById('latest');
+  lp.replaceChildren();
+  if (latest) {
+    lp.append('Latest result: ' + latest.event + ' in ', el('b', {}, latest.time), ' at ', raceLink(latest, latest.meeting), ', ' + latest.date + '.');
+  }
+
+  // best per event/year and PB
+  const best = {}, pb = {};
+  for (const r of rows) {
+    const k = r.event + '|' + r.year, s = Number(r.seconds);
+    if (!best[k] || s < Number(best[k].seconds)) best[k] = r;
+    if (!pb[r.event] || s < Number(pb[r.event].seconds)) pb[r.event] = r;
+  }
+  const nowYear = new Date().getFullYear();
+  const years = [...new Set([nowYear, ...rows.map((r) => Number(r.year))])].sort((x, y) => y - x);
+
+  const t = document.getElementById('matrix');
+  t.replaceChildren();
+  const hr = t.createTHead().insertRow();
+  hr.append(el('th', { scope: 'col', className: 'ev' }, 'Event'), el('th', { scope: 'col', className: 'pbc' }, 'PB'));
+  for (const y of years) hr.append(el('th', { scope: 'col', className: y === nowYear ? 'cur' : '' }, String(y)));
+  const tb = t.createTBody();
+  for (const e of EVENTS) {
+    const tr = tb.insertRow();
+    tr.append(el('th', { scope: 'row', className: 'ev' }, e));
+    const pc = tr.insertCell(); pc.className = 'pbc';
+    if (pb[e]) pc.append(raceLink(pb[e], pb[e].time));
+    for (const y of years) {
+      const td = tr.insertCell();
+      if (y === nowYear) td.classList.add('cur');
+      const r = best[e + '|' + y];
+      if (r) { td.append(raceLink(r, r.time)); if (r === pb[e]) td.classList.add('is-pb'); }
+    }
+  }
+
+  // all races list
+  const sel = document.getElementById('filter');
+  sel.replaceChildren(new Option('All events', ''), ...EVENTS.map((e) => new Option(e, e)));
+  const drawList = () => {
+    const f = sel.value;
+    const lt = document.getElementById('list');
+    lt.replaceChildren();
+    const h = lt.createTHead().insertRow();
+    h.append(el('th', {}, 'Date'), el('th', {}, 'Event'), el('th', { className: 't' }, 'Time'), el('th', { className: 't' }, 'Pos'), el('th', {}, 'Race'));
+    const b = lt.createTBody();
+    for (const r of rows.filter((r) => !f || r.event === f).sort((x, y) => when(y) - when(x))) {
+      const tr = b.insertRow();
+      tr.insertCell().textContent = r.date;
+      tr.insertCell().textContent = r.event;
+      const tc = tr.insertCell(); tc.className = 't'; tc.textContent = r.time;
+      const pc2 = tr.insertCell(); pc2.className = 't'; pc2.textContent = r.position;
+      tr.insertCell().append(raceLink(r, r.meeting));
+    }
+  };
+  sel.onchange = drawList;
+  drawList();
+
+  if (data.updated) {
+    const d = new Date(data.updated);
+    document.getElementById('updated').textContent = 'Data collected from Power of 10 on ' +
+      d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' }) + '. Updated weekly on Mondays.';
+  }
+}
+
+fetch('data/results.json', { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(() => {
+    document.getElementById('latest').replaceChildren();
+    document.getElementById('matrix').replaceChildren(el('caption', { className: 'err' }, 'Could not load the results file.'));
+  });
+</script>
+</body>
+</html>
