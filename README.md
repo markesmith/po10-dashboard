@@ -6,8 +6,12 @@ one row per event, a PB column, then the fastest time in each year. Every time l
 
 - `index.html` – the page (no build step; works on desktop and phone)
 - `data/results.json` – the results it shows
-- `scripts/collect.js` – run on the signed-in profile page to collect results
-- `scripts/update_data.py` – turns that output into `data/results.json`
+- `refresh.html` – how to refresh, with a bookmarklet
+- `scripts/bookmarklet.js` – the bookmarklet's source
 
-Power of 10 needs a sign-in, so the data is refreshed every Monday morning by a
-scheduled Claude task that reads the profile in a signed-in browser and commits the new file here.
+## Refreshing
+
+Power of 10 needs a sign-in, so the data is refreshed by hand when new results appear:
+open the profile signed in, click the bookmarklet, and upload the downloaded `results.json` into `data/`.
+The bookmarklet reads only the year shown on the profile page (no extra requests to Power of 10)
+and merges it into the current `data/results.json` from this repo.

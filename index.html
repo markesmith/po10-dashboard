@@ -43,6 +43,7 @@
   .list .t { text-align: right; }
   .err { color: #c0392b; padding: 16px; }
   footer { color: var(--muted); font-size: .8rem; margin-top: 28px; }
+  footer a { color: inherit; }
   @media (max-width: 520px) {
     :root { --ev-w: 7.1rem; --pb-w: 4.4rem; }
     body { font-size: 14px; }
@@ -72,7 +73,7 @@
     <div class="card"><div class="scroll"><table class="list" id="list" aria-label="All races"></table></div></div>
   </details>
 
-  <footer id="updated"></footer>
+  <footer><span id="updated"></span><a href="refresh.html">How to refresh</a></footer>
 </main>
 
 <script>
@@ -156,7 +157,7 @@ function render(data) {
   if (data.updated) {
     const d = new Date(data.updated);
     document.getElementById('updated').textContent = 'Data collected from Power of 10 on ' +
-      d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' }) + '. Updated weekly on Mondays.';
+      d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' }) + '. ';
   }
 }
 

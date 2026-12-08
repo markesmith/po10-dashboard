@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refresh the Power of 10 dashboard</title>
+<style>
+:root{--bg:#faf9f7;--panel:#fff;--fg:#1f1e1c;--muted:#6b6862;--line:#e6e3de}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a19;--panel:#242321;--fg:#f0eee9;--muted:#a29e96;--line:#3a3835}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font:400 1.7rem/1.2 Georgia,serif;margin:0 0 8px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#2f7d4a;color:#fff;text-decoration:none;font-weight:600;cursor:grab}
+ol li{margin:10px 0} a{color:inherit} .muted{color:var(--muted)}
+</style></head><body><main>
+<h1>Refresh the dashboard</h1>
+<p class="muted">Do this on a computer whenever new results appear on Power of 10. <a href="./">Back to the dashboard</a></p>
+<h2>One-time setup</h2>
+<p>Drag this button onto your browser's bookmarks bar:</p>
+<p><a class="btn" href="javascript:(async()=>{const say=m=>alert('Po10 dashboard: '+m);if(!/powerof10%5C.uk%5C/Home%5C/Athlete%5C//i.test(location.href)){say('open your Power of 10 athlete profile first, then click this bookmark.');return;}const MAP={'parkrun':'parkrun','5K':'5 km','10K':'10 km','10 Miles':'10 mi','Half Marathon':'Half marathon','20 Miles':'20 mi','Marathon':'Marathon'};const sec=t=>t?t.split(':').reduce((a,b)=>a*60+parseFloat(b),0):null;const vis=e=>e&&e.offsetParent!==null;const ys=[...document.querySelectorAll('[id%5E=%22perfSelectorText_%22]')].filter(vis);if(!ys.length){say('could not see which year is showing. Are you signed in?');return;}const year=Number(ys[0].id.split('_').pop());const seen=new Set(),rows=[];for(const tr of document.querySelectorAll('tr.ath-det-grid-perf')){if(!vis(tr))continue;const td=tr.querySelectorAll('td');const ev=MAP[td[0].innerText.trim()];if(!ev)continue;const ls=tr.querySelectorAll('a[href*=%22/Home/Results/%22]');if(!ls.length)continue;const m=ls[ls.length-1],url=m.href;if(seen.has(url+ev))continue;seen.add(url+ev);const v=(tr.querySelector('.ath-det-grids-perf-val')||{}).textContent.trim();const alt=((tr.querySelector('.ath-det-grids-perf-altval')||{}).textContent||'').replace(/[()%5Cs]/g,'');const vs=sec(v),as=alt?sec(alt):null;const best=as!=null&&as%3Cvs?alt:v,gun=as!=null&&as>vs?alt:v;rows.push({year,event:ev,time:best,seconds:sec(best),gun,chip:alt?best:null,date:td[td.length-1].innerText.trim()+' '+year,meeting:m.title||m.textContent.trim(),venue:ls[0].textContent.trim(),position:td[3].innerText.trim(),results_url:url});}let base=null;try{base=JSON.parse(sessionStorage.getItem('po10dash')||'null');}catch(e){}if(!base){try{const r=await fetch('https://raw.githubusercontent.com/markesmith/po10-dashboard/main/data/results.json',{cache:'no-store'});base=await r.json();}catch(e){say('could not load the current dashboard data from GitHub: '+e);return;}}const old=base.rows.filter(r=>r.year===year);const known=new Set(old.map(r=>r.results_url+r.event));const added=rows.filter(r=>!known.has(r.results_url+r.event));if(!rows.length&&old.length){say('no road races found for '+year+' on the page, so nothing was changed.');return;}base.rows=base.rows.filter(r=>r.year!==year).concat(rows).sort((a,b)=>b.year-a.year);base.updated=new Date().toISOString();try{sessionStorage.setItem('po10dash',JSON.stringify(base));}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(base,null,1)],{type:'application/json'}));a.download='results.json';document.body.appendChild(a);a.click();a.remove();say(year+': '+rows.length+' races read, '+(added.length?added.length+' new ('+added.map(r=>r.event+' '+r.time).join(', ')+')':'none new')+'. results.json has downloaded - upload it to the data folder of your po10-dashboard repo.');})();">Po10 → results.json</a></p>
+<h2>Each time you want to refresh</h2>
+<ol>
+<li>Open <a href="https://www.powerof10.uk/Home/Athlete/e4416253-e209-4dd4-8321-f2eeabde4825" target="_blank" rel="noopener">your Power of 10 profile</a>, signed in. It opens on your latest year.</li>
+<li>Click the <b>Po10 → results.json</b> bookmark. It reads the year that's showing, tells you what's new, and downloads <code>results.json</code>.</li>
+<li>Open <a href="https://github.com/markesmith/po10-dashboard/upload/main/data" target="_blank" rel="noopener">the repo's upload page for the data folder</a>, drop the file in, and press <b>Commit changes</b>.</li>
+<li>The dashboard updates within a minute or two.</li>
+</ol>
+<p class="muted">If new results are in an earlier year (say a December race you're adding in January), click that year on your profile, click the bookmark again in the same tab, and upload the last file it downloads. It includes both years.</p>
+</main></body></html>
