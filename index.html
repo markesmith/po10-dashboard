@@ -41,7 +41,10 @@
   select { margin: 12px 0; font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
   .list th, .list td { text-align: left; }
   .list .t { text-align: right; }
-  .list td.race { white-space: normal; min-width: 9rem; }
+  .list { table-layout: fixed; width: 100%; min-width: 40rem; }
+  .list .c-date { width: 8rem; } .list .evc { width: 8.5rem; } .list .c-time { width: 5.5rem; }
+  .list .c-pos { width: 4.5rem; } .list .c-age { width: 5rem; } .list .race { width: auto; padding-left: 20px; }
+  .list td.race { white-space: normal; }
   .err { color: #c0392b; padding: 16px; }
   .catc { color: var(--muted); font-size: .8rem; }
   .group { margin-top: 18px; }
@@ -58,7 +61,9 @@
     h1 { font-size: 1.6rem; }
     .list th, .list td { padding: 8px 6px; }
     .list .evc { display: none; }
-    .list td.race { min-width: 6rem; }
+    .list { min-width: 0; }
+    .list .c-date { width: 4.9rem; } .list .c-time { width: 4.4rem; } .list .c-pos { width: 3.2rem; } .list .c-age { width: 3.6rem; }
+    .list .race { padding-left: 10px; }
     .list .dl { display: none; }
     .list .race small { display: block; color: var(--muted); }
   }
@@ -87,7 +92,7 @@
       <select id="catfilter" aria-label="Age category"></select>
     </div>
     <div id="groups"></div>
-    <p class="note">“Age pos” is your position in your age category, as listed on Power of 10. A dash means it hasn't been captured yet; see <a href="refresh.html#backfill">How to refresh</a>.</p>
+    <p class="note"><span class="key">Green</span> times are PBs. “Age pos” is your position in your age category, as listed on Power of 10. A dash means it hasn't been captured yet; see <a href="refresh.html#backfill">How to refresh</a>.</p>
   </details>
 
   <footer><span id="updated"></span> <a href="refresh.html">How to refresh</a></footer>
@@ -187,13 +192,13 @@ function render(data) {
       const lt = el('table', { className: 'list' });
       lt.setAttribute('aria-label', catName(c) + ' races');
       const hh = lt.createTHead().insertRow();
-      hh.append(el('th', {}, 'Date'), el('th', { className: 'evc' }, 'Event'), el('th', { className: 't' }, 'Time'), el('th', { className: 't' }, 'Pos'), el('th', { className: 't' }, 'Age pos'), el('th', { className: 'race' }, 'Race'));
+      hh.append(el('th', { className: 'c-date' }, 'Date'), el('th', { className: 'evc' }, 'Event'), el('th', { className: 't c-time' }, 'Time'), el('th', { className: 't c-pos' }, 'Pos'), el('th', { className: 't c-age' }, 'Age pos'), el('th', { className: 'race' }, 'Race'));
       const b = lt.createTBody();
       for (const r of list) {
         const tr = b.insertRow();
         tr.insertCell().append(el('span', { className: 'dl' }, r.date), el('span', { className: 'ds' }, r.date.replace(/ (\d\d)(\d\d)$/, ' $2')));
         const ec = tr.insertCell(); ec.className = 'evc'; ec.textContent = r.event;
-        const tc = tr.insertCell(); tc.className = 't'; tc.append(raceLink(r, r.time));
+        const tc = tr.insertCell(); tc.className = 't'; tc.append(raceLink(r, r.time)); if (r === pb[r.event]) tc.classList.add('is-pb');
         const p1 = tr.insertCell(); p1.className = 't'; p1.textContent = r.position || '';
         const p2 = tr.insertCell(); p2.className = 't'; p2.textContent = r.pos_age ? r.pos_age : '–'; if (!r.pos_age) p2.classList.add('est');
         const rc = tr.insertCell(); rc.className = 'race'; rc.append(r.meeting, el('small', {}, r.event));
