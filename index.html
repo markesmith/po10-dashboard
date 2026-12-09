@@ -43,10 +43,6 @@
   .list .t { text-align: right; }
   .list td.race { white-space: normal; min-width: 9rem; }
   .err { color: #c0392b; padding: 16px; }
-  h2 { font-size: 1.15rem; margin: 36px 0 4px; }
-  .h2sub { color: var(--muted); font-size: .85rem; margin: 0 0 12px; }
-  thead .catrow th { font-weight: 500; font-size: .72rem; padding-top: 0; color: var(--muted); }
-  thead tr:first-child th { border-bottom: 0; }
   .catc { color: var(--muted); font-size: .8rem; }
   .group { margin-top: 18px; }
   .group h3 { font-size: 1rem; margin: 0 0 6px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
@@ -82,11 +78,7 @@
   <p class="latest" id="latest">Loading results…</p>
 
   <section class="card"><div class="scroll"><table id="matrix" aria-label="Best performance in each event by year"></table></div></section>
-  <p class="note"><span class="key">Green</span> marks the year a PB was set. The small label under each year is your age category that year. Tap any time to open that race's results on Power of 10. Chip times are used where Power of 10 lists one, otherwise gun times. Scroll sideways for earlier years.</p>
-
-  <h2 id="bycat">Bests by age category</h2>
-  <p class="h2sub">Your fastest time in each event while in each category.</p>
-  <section class="card"><div class="scroll"><table id="catmatrix" aria-label="Best performance in each event by age category"></table></div></section>
+  <p class="note"><span class="key">Green</span> marks the year a PB was set. Tap any time to open that race's results on Power of 10. Chip times are used where Power of 10 lists one, otherwise gun times. Scroll sideways for earlier years.</p>
 
   <details open>
     <summary>All races by age category</summary>
@@ -138,13 +130,12 @@ function render(data) {
   lp.replaceChildren();
   if (latest) lp.append('Latest result: ' + latest.event + ' in ', el('b', {}, latest.time), ' at ', raceLink(latest, latest.meeting), ', ' + latest.date + (latest.category ? ' (' + latest.category + ')' : '') + '.');
 
-  // best per event/year, per event/category, and PB
-  const best = {}, pb = {}, cbest = {};
+  // best per event/year, and PB
+  const best = {}, pb = {};
   for (const r of rows) {
     const s = Number(r.seconds);
-    const k = r.event + '|' + r.year, ck = r.event + '|' + r.category;
+    const k = r.event + '|' + r.year;
     if (!best[k] || s < Number(best[k].seconds)) best[k] = r;
-    if (!cbest[ck] || s < Number(cbest[ck].seconds)) cbest[ck] = r;
     if (!pb[r.event] || s < Number(pb[r.event].seconds)) pb[r.event] = r;
   }
   const years = [...new Set([nowYear, ...rows.map((r) => Number(r.year))])].sort((x, y) => y - x);
@@ -156,9 +147,6 @@ function render(data) {
   const hr = th.insertRow();
   hr.append(el('th', { scope: 'col', className: 'ev' }, 'Event'), el('th', { scope: 'col', className: 'pbc' }, 'PB'));
   for (const y of years) hr.append(el('th', { scope: 'col', className: y === nowYear ? 'cur' : '' }, String(y)));
-  const cr = th.insertRow(); cr.className = 'catrow';
-  cr.append(el('th', { className: 'ev' }), el('th', { className: 'pbc' }));
-  for (const y of years) cr.append(el('th', { className: y === nowYear ? 'cur' : '' }, catOfYear(y)));
   const tb = t.createTBody();
   for (const e of EVENTS) {
     const tr = tb.insertRow();
@@ -173,28 +161,9 @@ function render(data) {
     }
   }
 
-  // category matrix
+  // categories present
   const cats = [...new Set(rows.map((r) => r.category).filter(Boolean))].sort((x, y) => catAge(y) - catAge(x));
   const yearsOf = (c) => { const ys = rows.filter((r) => r.category === c).map((r) => Number(r.year)); return [Math.min(...ys), Math.max(...ys)]; };
-  const ct = document.getElementById('catmatrix');
-  ct.replaceChildren();
-  const ch = ct.createTHead();
-  const c1 = ch.insertRow();
-  c1.append(el('th', { scope: 'col', className: 'ev' }, 'Event'));
-  for (const c of cats) c1.append(el('th', { scope: 'col' }, c));
-  const c2 = ch.insertRow(); c2.className = 'catrow';
-  c2.append(el('th', { className: 'ev' }));
-  for (const c of cats) { const [lo, hi] = yearsOf(c); c2.append(el('th', {}, lo === hi ? String(lo) : lo + '–' + String(hi).slice(2))); }
-  const cb = ct.createTBody();
-  for (const e of EVENTS) {
-    const tr = cb.insertRow();
-    tr.append(el('th', { scope: 'row', className: 'ev' }, e));
-    for (const c of cats) {
-      const td = tr.insertCell();
-      const r = cbest[e + '|' + c];
-      if (r) { td.append(raceLink(r, r.time)); if (r === pb[e]) td.classList.add('is-pb'); }
-    }
-  }
 
   // races grouped by category
   const sel = document.getElementById('filter');
