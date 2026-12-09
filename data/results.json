@@ -2,7 +2,9 @@
  "athlete": {
   "name": "Jason Bowers",
   "club": "Sale Harriers Manchester",
-  "profile_url": "https://www.powerof10.uk/Home/Athlete/e4416253-e209-4dd4-8321-f2eeabde4825"
+  "profile_url": "https://www.powerof10.uk/Home/Athlete/e4416253-e209-4dd4-8321-f2eeabde4825",
+  "birth_year": 1974,
+  "category_note": "Categories before 2025 are worked out from the move to V50 in January 2024, until confirmed from Power of 10."
  },
  "updated": "2026-12-08T23:22:00Z",
  "rows": [
@@ -17,7 +19,9 @@
    "meeting": "Essar Four Villages Half Marathon",
    "venue": "Helsby",
    "position": "177",
-   "results_url": "https://www.powerof10.uk/Home/Results/9cfb6437-0304-4ec5-b71d-31911128fca7"
+   "results_url": "https://www.powerof10.uk/Home/Results/9cfb6437-0304-4ec5-b71d-31911128fca7",
+   "category": "V50",
+   "pos_age": "11"
   },
   {
    "year": 2025,
@@ -30,7 +34,9 @@
    "meeting": "Trimpell 20",
    "venue": "Lancaster",
    "position": "104",
-   "results_url": "https://www.powerof10.uk/Home/Results/20e132a6-1641-4062-987d-4f69a6650365"
+   "results_url": "https://www.powerof10.uk/Home/Results/20e132a6-1641-4062-987d-4f69a6650365",
+   "category": "V50",
+   "pos_age": "12"
   },
   {
    "year": 2024,
@@ -43,7 +49,9 @@
    "meeting": "AJ Bell Great Manchester Run 10K",
    "venue": "Manchester",
    "position": "265",
-   "results_url": "https://www.powerof10.uk/Home/Results/a6bd32db-b428-498d-a5e7-8398be2ccf0e"
+   "results_url": "https://www.powerof10.uk/Home/Results/a6bd32db-b428-498d-a5e7-8398be2ccf0e",
+   "category": "V50",
+   "pos_age": null
   },
   {
    "year": 2024,
@@ -56,7 +64,9 @@
    "meeting": "Manchester Half Marathon",
    "venue": "Manchester",
    "position": "2492",
-   "results_url": "https://www.powerof10.uk/Home/Results/330e3ce6-f838-4c56-83e9-405815861f5a"
+   "results_url": "https://www.powerof10.uk/Home/Results/330e3ce6-f838-4c56-83e9-405815861f5a",
+   "category": "V50",
+   "pos_age": null
   },
   {
    "year": 2024,
@@ -69,7 +79,9 @@
    "meeting": "Waters Wilmslow Half Marathon",
    "venue": "Wilmslow",
    "position": "167",
-   "results_url": "https://www.powerof10.uk/Home/Results/5d5abc23-78ac-4346-9262-615218956b6f"
+   "results_url": "https://www.powerof10.uk/Home/Results/5d5abc23-78ac-4346-9262-615218956b6f",
+   "category": "V50",
+   "pos_age": null
   },
   {
    "year": 2024,
@@ -82,7 +94,9 @@
    "meeting": "Trimpell 20",
    "venue": "Lancaster",
    "position": "82",
-   "results_url": "https://www.powerof10.uk/Home/Results/a3b3ac33-6d8d-41ce-9f6d-be8a97ad26de"
+   "results_url": "https://www.powerof10.uk/Home/Results/a3b3ac33-6d8d-41ce-9f6d-be8a97ad26de",
+   "category": "V50",
+   "pos_age": null
   },
   {
    "year": 2024,
@@ -95,7 +109,9 @@
    "meeting": "TCS London Marathon",
    "venue": "London",
    "position": "3272",
-   "results_url": "https://www.powerof10.uk/Home/Results/76ee694e-f670-4c0a-ae11-20ab75c22672"
+   "results_url": "https://www.powerof10.uk/Home/Results/76ee694e-f670-4c0a-ae11-20ab75c22672",
+   "category": "V50",
+   "pos_age": null
   },
   {
    "year": 2023,
@@ -108,7 +124,9 @@
    "meeting": "Wilmslow Festive 10K",
    "venue": "Wilmslow",
    "position": "584",
-   "results_url": "https://www.powerof10.uk/Home/Results/19f899bc-4050-4ec9-9058-28ab9ee41f57"
+   "results_url": "https://www.powerof10.uk/Home/Results/19f899bc-4050-4ec9-9058-28ab9ee41f57",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2023,
@@ -121,7 +139,9 @@
    "meeting": "Wilmslow Summer 10K",
    "venue": "Wilmslow",
    "position": "126",
-   "results_url": "https://www.powerof10.uk/Home/Results/41fb8d8f-1861-416e-b787-688311a2056f"
+   "results_url": "https://www.powerof10.uk/Home/Results/41fb8d8f-1861-416e-b787-688311a2056f",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2023,
@@ -134,7 +154,9 @@
    "meeting": "Cheshire Half Marathon",
    "venue": "Siddington",
    "position": "47",
-   "results_url": "https://www.powerof10.uk/Home/Results/41750109-91d2-4fc2-b951-9363d3636112"
+   "results_url": "https://www.powerof10.uk/Home/Results/41750109-91d2-4fc2-b951-9363d3636112",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2023,
@@ -147,7 +169,9 @@
    "meeting": "Waters Wilmslow Half Marathon",
    "venue": "Wilmslow",
    "position": "225",
-   "results_url": "https://www.powerof10.uk/Home/Results/a4261dd9-afb2-4299-9a0b-979717b926fc"
+   "results_url": "https://www.powerof10.uk/Home/Results/a4261dd9-afb2-4299-9a0b-979717b926fc",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2023,
@@ -160,7 +184,9 @@
    "meeting": "Essar Four Villages Half Marathon",
    "venue": "Helsby",
    "position": "65",
-   "results_url": "https://www.powerof10.uk/Home/Results/5f936dcf-7637-4f14-9fef-c2a41be3f370"
+   "results_url": "https://www.powerof10.uk/Home/Results/5f936dcf-7637-4f14-9fef-c2a41be3f370",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2023,
@@ -173,7 +199,9 @@
    "meeting": "South Cheshire 20",
    "venue": "Crewe",
    "position": "20",
-   "results_url": "https://www.powerof10.uk/Home/Results/c0d4af5d-8089-4097-9a88-6167f1ded90f"
+   "results_url": "https://www.powerof10.uk/Home/Results/c0d4af5d-8089-4097-9a88-6167f1ded90f",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2023,
@@ -186,7 +214,9 @@
    "meeting": "TCS Amsterdam Marathon",
    "venue": "Amsterdam, NED",
    "position": "940",
-   "results_url": "https://www.powerof10.uk/Home/Results/b03f4beb-f66f-4e8d-8a6c-4d35c85965bc"
+   "results_url": "https://www.powerof10.uk/Home/Results/b03f4beb-f66f-4e8d-8a6c-4d35c85965bc",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2023,
@@ -199,7 +229,9 @@
    "meeting": "Adidas Manchester Marathon",
    "venue": "Manchester",
    "position": "693",
-   "results_url": "https://www.powerof10.uk/Home/Results/e53fe836-2366-405d-af1a-c4bdb449aa70"
+   "results_url": "https://www.powerof10.uk/Home/Results/e53fe836-2366-405d-af1a-c4bdb449aa70",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2022,
@@ -212,7 +244,9 @@
    "meeting": "Heaton Park parkrun # 554",
    "venue": "Heaton Park",
    "position": "178",
-   "results_url": "https://www.powerof10.uk/Home/Results/63367f2f-c76d-45a0-9995-17f00c5baca8"
+   "results_url": "https://www.powerof10.uk/Home/Results/63367f2f-c76d-45a0-9995-17f00c5baca8",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2022,
@@ -225,7 +259,9 @@
    "meeting": "Heaton Park parkrun # 535",
    "venue": "Heaton Park",
    "position": "4",
-   "results_url": "https://www.powerof10.uk/Home/Results/23c96cc1-f26f-4081-afbc-79deddc73920"
+   "results_url": "https://www.powerof10.uk/Home/Results/23c96cc1-f26f-4081-afbc-79deddc73920",
+   "category": "V45",
+   "pos_age": "1"
   },
   {
    "year": 2022,
@@ -238,7 +274,9 @@
    "meeting": "Heaton Park parkrun # 534",
    "venue": "Heaton Park",
    "position": "7",
-   "results_url": "https://www.powerof10.uk/Home/Results/3d1933cb-13af-41d9-9995-6d6f0ff29faa"
+   "results_url": "https://www.powerof10.uk/Home/Results/3d1933cb-13af-41d9-9995-6d6f0ff29faa",
+   "category": "V45",
+   "pos_age": "1"
   },
   {
    "year": 2022,
@@ -251,7 +289,9 @@
    "meeting": "Wilmslow Festive 10K",
    "venue": "Wilmslow",
    "position": "129",
-   "results_url": "https://www.powerof10.uk/Home/Results/0d27d69f-c596-4c21-a822-60dce0778391"
+   "results_url": "https://www.powerof10.uk/Home/Results/0d27d69f-c596-4c21-a822-60dce0778391",
+   "category": "V45",
+   "pos_age": "16"
   },
   {
    "year": 2022,
@@ -264,7 +304,9 @@
    "meeting": "Great Manchester Run 10K",
    "venue": "Manchester",
    "position": "181",
-   "results_url": "https://www.powerof10.uk/Home/Results/e40964ca-1b2c-4681-83e5-5948728dc326"
+   "results_url": "https://www.powerof10.uk/Home/Results/e40964ca-1b2c-4681-83e5-5948728dc326",
+   "category": "V45",
+   "pos_age": "9"
   },
   {
    "year": 2022,
@@ -277,7 +319,9 @@
    "meeting": "Cheshire Half Marathon",
    "venue": "Siddington",
    "position": "28",
-   "results_url": "https://www.powerof10.uk/Home/Results/74e10304-bbe4-49e3-b670-77193b917b40"
+   "results_url": "https://www.powerof10.uk/Home/Results/74e10304-bbe4-49e3-b670-77193b917b40",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2022,
@@ -290,7 +334,9 @@
    "meeting": "South Cheshire 20",
    "venue": "Crewe",
    "position": "22",
-   "results_url": "https://www.powerof10.uk/Home/Results/29a2bc83-0b6e-423f-ba9f-160e0b2e6f3e"
+   "results_url": "https://www.powerof10.uk/Home/Results/29a2bc83-0b6e-423f-ba9f-160e0b2e6f3e",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2022,
@@ -303,7 +349,9 @@
    "meeting": "Trimpell 20",
    "venue": "Lancaster",
    "position": "45",
-   "results_url": "https://www.powerof10.uk/Home/Results/99e0ff5c-ca86-44c8-8877-f3e9cc877363"
+   "results_url": "https://www.powerof10.uk/Home/Results/99e0ff5c-ca86-44c8-8877-f3e9cc877363",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2022,
@@ -316,7 +364,9 @@
    "meeting": "MBNA Chester Marathon",
    "venue": "Chester",
    "position": "127",
-   "results_url": "https://www.powerof10.uk/Home/Results/33fe54ce-e117-4320-a438-69bd34d98f25"
+   "results_url": "https://www.powerof10.uk/Home/Results/33fe54ce-e117-4320-a438-69bd34d98f25",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2022,
@@ -329,7 +379,9 @@
    "meeting": "Therme Manchester Marathon",
    "venue": "Manchester",
    "position": "2106",
-   "results_url": "https://www.powerof10.uk/Home/Results/2d7e561f-302b-4c0c-975f-7ff3d86396b8"
+   "results_url": "https://www.powerof10.uk/Home/Results/2d7e561f-302b-4c0c-975f-7ff3d86396b8",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2019,
@@ -342,7 +394,9 @@
    "meeting": "Cheshire Arley Hall 10K",
    "venue": "Arley",
    "position": "74",
-   "results_url": "https://www.powerof10.uk/Home/Results/341df76e-0843-4a6c-9d8a-dd23be9793a8"
+   "results_url": "https://www.powerof10.uk/Home/Results/341df76e-0843-4a6c-9d8a-dd23be9793a8",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2019,
@@ -355,7 +409,9 @@
    "meeting": "Vale of York Half Marathon",
    "venue": "Sherburn in Elmet",
    "position": "46",
-   "results_url": "https://www.powerof10.uk/Home/Results/3ba66c46-8033-4347-9417-1c01f4e1c0a0"
+   "results_url": "https://www.powerof10.uk/Home/Results/3ba66c46-8033-4347-9417-1c01f4e1c0a0",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2019,
@@ -368,7 +424,9 @@
    "meeting": "Trimpell 20",
    "venue": "Lancaster",
    "position": "45",
-   "results_url": "https://www.powerof10.uk/Home/Results/10e441b5-45ce-47de-8ae7-7a2626652fb5"
+   "results_url": "https://www.powerof10.uk/Home/Results/10e441b5-45ce-47de-8ae7-7a2626652fb5",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2019,
@@ -381,7 +439,9 @@
    "meeting": "Asda Foundation Yorkshire Marathon",
    "venue": "York",
    "position": "146",
-   "results_url": "https://www.powerof10.uk/Home/Results/20104711-1a96-43bf-8a1a-5f7e7e277216"
+   "results_url": "https://www.powerof10.uk/Home/Results/20104711-1a96-43bf-8a1a-5f7e7e277216",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2019,
@@ -394,7 +454,9 @@
    "meeting": "ASICS Greater Manchester Marathon",
    "venue": "Manchester",
    "position": "397",
-   "results_url": "https://www.powerof10.uk/Home/Results/e8b95ec0-53c6-4465-a606-efe31ea657c6"
+   "results_url": "https://www.powerof10.uk/Home/Results/e8b95ec0-53c6-4465-a606-efe31ea657c6",
+   "category": "V45",
+   "pos_age": null
   },
   {
    "year": 2018,
@@ -407,7 +469,9 @@
    "meeting": "Stockport 10",
    "venue": "Stockport",
    "position": "49",
-   "results_url": "https://www.powerof10.uk/Home/Results/29197d38-ea1b-4087-9fb3-d904eb4a1fce"
+   "results_url": "https://www.powerof10.uk/Home/Results/29197d38-ea1b-4087-9fb3-d904eb4a1fce",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2018,
@@ -420,7 +484,9 @@
    "meeting": "Vale of York Half Marathon",
    "venue": "Sherburn in Elmet",
    "position": "97",
-   "results_url": "https://www.powerof10.uk/Home/Results/3acc9cf0-4e48-4470-bac5-7a1d29c7c24f"
+   "results_url": "https://www.powerof10.uk/Home/Results/3acc9cf0-4e48-4470-bac5-7a1d29c7c24f",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2018,
@@ -433,7 +499,9 @@
    "meeting": "Abingdon Marathon",
    "venue": "Abingdon",
    "position": "109",
-   "results_url": "https://www.powerof10.uk/Home/Results/db8f18b7-db2a-4fdb-95cc-444704385e34"
+   "results_url": "https://www.powerof10.uk/Home/Results/db8f18b7-db2a-4fdb-95cc-444704385e34",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2018,
@@ -446,7 +514,9 @@
    "meeting": "ASICS Greater Manchester Marathon",
    "venue": "Manchester",
    "position": "876",
-   "results_url": "https://www.powerof10.uk/Home/Results/dd4973b2-ff0c-4a2c-a3a7-8b2438146035"
+   "results_url": "https://www.powerof10.uk/Home/Results/dd4973b2-ff0c-4a2c-a3a7-8b2438146035",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2015,
@@ -459,7 +529,9 @@
    "meeting": "Heaton Park parkrun # 289",
    "venue": "Heaton Park",
    "position": "22",
-   "results_url": "https://www.powerof10.uk/Home/Results/310351db-0389-42a8-a4e2-36cec074720c"
+   "results_url": "https://www.powerof10.uk/Home/Results/310351db-0389-42a8-a4e2-36cec074720c",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2015,
@@ -472,7 +544,9 @@
    "meeting": "Heaton Park parkrun # 275",
    "venue": "Heaton Park",
    "position": "8",
-   "results_url": "https://www.powerof10.uk/Home/Results/916bea32-eadd-497e-8add-c5af8fc1a748"
+   "results_url": "https://www.powerof10.uk/Home/Results/916bea32-eadd-497e-8add-c5af8fc1a748",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2015,
@@ -485,7 +559,9 @@
    "meeting": "Platt Fields 10K and 3K",
    "venue": "South Manchester",
    "position": "11",
-   "results_url": "https://www.powerof10.uk/Home/Results/9102b36b-b7c4-4f94-8160-803c707c9804"
+   "results_url": "https://www.powerof10.uk/Home/Results/9102b36b-b7c4-4f94-8160-803c707c9804",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2015,
@@ -498,7 +574,9 @@
    "meeting": "ABP Southampton Half Marathon",
    "venue": "Southampton",
    "position": "1045",
-   "results_url": "https://www.powerof10.uk/Home/Results/c0ce8a1a-c317-4b14-94d9-057f9b194046"
+   "results_url": "https://www.powerof10.uk/Home/Results/c0ce8a1a-c317-4b14-94d9-057f9b194046",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2015,
@@ -511,7 +589,9 @@
    "meeting": "Wilmslow Half Marathon",
    "venue": "Wilmslow",
    "position": "163",
-   "results_url": "https://www.powerof10.uk/Home/Results/0c16b071-049e-41bd-a481-21808ed2c700"
+   "results_url": "https://www.powerof10.uk/Home/Results/0c16b071-049e-41bd-a481-21808ed2c700",
+   "category": "V40",
+   "pos_age": null
   },
   {
    "year": 2013,
@@ -524,7 +604,9 @@
    "meeting": "Heaton parkrun # 186",
    "venue": "Heaton Park",
    "position": "14",
-   "results_url": "https://www.powerof10.uk/Home/Results/6d38cbaf-aff2-4186-926e-83c3a1b64406"
+   "results_url": "https://www.powerof10.uk/Home/Results/6d38cbaf-aff2-4186-926e-83c3a1b64406",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2012,
@@ -537,7 +619,9 @@
    "meeting": "Trimpell 20",
    "venue": "Lancaster",
    "position": "29",
-   "results_url": "https://www.powerof10.uk/Home/Results/9a786a53-ca10-4ca7-9abb-9988164ef076"
+   "results_url": "https://www.powerof10.uk/Home/Results/9a786a53-ca10-4ca7-9abb-9988164ef076",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2011,
@@ -550,7 +634,9 @@
    "meeting": "Manchester 5K Sizzler Series",
    "venue": "Wythenshawe",
    "position": "57",
-   "results_url": "https://www.powerof10.uk/Home/Results/e77afdb2-3021-421b-9337-c8cf55752121"
+   "results_url": "https://www.powerof10.uk/Home/Results/e77afdb2-3021-421b-9337-c8cf55752121",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2011,
@@ -563,7 +649,9 @@
    "meeting": "Heaton parkrun # 88",
    "venue": "Heaton Park",
    "position": "8",
-   "results_url": "https://www.powerof10.uk/Home/Results/d9e6238c-413d-4d16-896e-1c6b65647d2e"
+   "results_url": "https://www.powerof10.uk/Home/Results/d9e6238c-413d-4d16-896e-1c6b65647d2e",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2011,
@@ -576,7 +664,9 @@
    "meeting": "Heaton parkrun # 87",
    "venue": "Heaton Park",
    "position": "9",
-   "results_url": "https://www.powerof10.uk/Home/Results/95920fef-1542-4ad1-8824-ced2634686ab"
+   "results_url": "https://www.powerof10.uk/Home/Results/95920fef-1542-4ad1-8824-ced2634686ab",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2010,
@@ -589,7 +679,9 @@
    "meeting": "Wilmslow Half Marathon",
    "venue": "Wilmslow",
    "position": "103",
-   "results_url": "https://www.powerof10.uk/Home/Results/7efe8bcd-6141-4c26-b498-54bacb6a442b"
+   "results_url": "https://www.powerof10.uk/Home/Results/7efe8bcd-6141-4c26-b498-54bacb6a442b",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2010,
@@ -602,7 +694,9 @@
    "meeting": "Trimpell 20",
    "venue": "Lancaster",
    "position": "33",
-   "results_url": "https://www.powerof10.uk/Home/Results/8e115daa-f91f-4829-9cac-0a05f4dda511"
+   "results_url": "https://www.powerof10.uk/Home/Results/8e115daa-f91f-4829-9cac-0a05f4dda511",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2010,
@@ -615,7 +709,9 @@
    "meeting": "Virgin London Marathon",
    "venue": "London",
    "position": "933",
-   "results_url": "https://www.powerof10.uk/Home/Results/3969487c-3400-45a7-bd9f-b2c0180816ba"
+   "results_url": "https://www.powerof10.uk/Home/Results/3969487c-3400-45a7-bd9f-b2c0180816ba",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2009,
@@ -628,7 +724,9 @@
    "meeting": "Manchester Sizzler 5K",
    "venue": "Wythenshawe",
    "position": "42",
-   "results_url": "https://www.powerof10.uk/Home/Results/ab2d5d67-add7-4f6e-b6ca-38127a29bcd9"
+   "results_url": "https://www.powerof10.uk/Home/Results/ab2d5d67-add7-4f6e-b6ca-38127a29bcd9",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2009,
@@ -641,7 +739,9 @@
    "meeting": "Manchester May Day 2K/5K",
    "venue": "Manchester",
    "position": "18",
-   "results_url": "https://www.powerof10.uk/Home/Results/7f9f6b7f-442d-49a1-8524-fab466392677"
+   "results_url": "https://www.powerof10.uk/Home/Results/7f9f6b7f-442d-49a1-8524-fab466392677",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2009,
@@ -654,7 +754,9 @@
    "meeting": "Reebok Sale 10",
    "venue": "Wythenshawe",
    "position": "34",
-   "results_url": "https://www.powerof10.uk/Home/Results/c1f66594-694a-4649-a327-9496d4f5c6b9"
+   "results_url": "https://www.powerof10.uk/Home/Results/c1f66594-694a-4649-a327-9496d4f5c6b9",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2009,
@@ -667,7 +769,9 @@
    "meeting": "Wilmslow Half Marathon",
    "venue": "Wilmslow",
    "position": "96",
-   "results_url": "https://www.powerof10.uk/Home/Results/42642d3b-7476-499c-a0e1-92920440d0f3"
+   "results_url": "https://www.powerof10.uk/Home/Results/42642d3b-7476-499c-a0e1-92920440d0f3",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2009,
@@ -680,7 +784,9 @@
    "meeting": "Trimpell 20",
    "venue": "Lancaster",
    "position": "30",
-   "results_url": "https://www.powerof10.uk/Home/Results/2e74c162-f3f7-4bb4-ab35-1bf6ebf7d036"
+   "results_url": "https://www.powerof10.uk/Home/Results/2e74c162-f3f7-4bb4-ab35-1bf6ebf7d036",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2009,
@@ -693,7 +799,9 @@
    "meeting": "Lochaber Marathon",
    "venue": "Fort William",
    "position": "14",
-   "results_url": "https://www.powerof10.uk/Home/Results/8ea54a2b-8508-44f8-94cb-97a0dd63f9ae"
+   "results_url": "https://www.powerof10.uk/Home/Results/8ea54a2b-8508-44f8-94cb-97a0dd63f9ae",
+   "category": "V35",
+   "pos_age": null
   },
   {
    "year": 2008,
@@ -706,7 +814,9 @@
    "meeting": "Reebok Manchester Sizzler 5K Series",
    "venue": "Wythenshawe",
    "position": "90",
-   "results_url": "https://www.powerof10.uk/Home/Results/56213f83-98cd-4631-9966-907705f2625b"
+   "results_url": "https://www.powerof10.uk/Home/Results/56213f83-98cd-4631-9966-907705f2625b",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2008,
@@ -719,7 +829,9 @@
    "meeting": "Boggart Chase 10K",
    "venue": "Blackley",
    "position": "10",
-   "results_url": "https://www.powerof10.uk/Home/Results/1a3609fc-a75d-4487-9ce0-c29e3edfbb0f"
+   "results_url": "https://www.powerof10.uk/Home/Results/1a3609fc-a75d-4487-9ce0-c29e3edfbb0f",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2008,
@@ -732,7 +844,9 @@
    "meeting": "Bupa Great Yorkshire Run 10K",
    "venue": "Sheffield",
    "position": "49",
-   "results_url": "https://www.powerof10.uk/Home/Results/b649e749-2375-40fb-9b69-41518c31953e"
+   "results_url": "https://www.powerof10.uk/Home/Results/b649e749-2375-40fb-9b69-41518c31953e",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2008,
@@ -745,7 +859,9 @@
    "meeting": "Stockport 10",
    "venue": "Stockport",
    "position": "41",
-   "results_url": "https://www.powerof10.uk/Home/Results/599b2b01-1c1f-41d5-b689-6834f88fe1ac"
+   "results_url": "https://www.powerof10.uk/Home/Results/599b2b01-1c1f-41d5-b689-6834f88fe1ac",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2008,
@@ -758,7 +874,9 @@
    "meeting": "Reebok Sale 10",
    "venue": "Sale",
    "position": "52",
-   "results_url": "https://www.powerof10.uk/Home/Results/883cc88d-e057-4d2c-b9ac-cdef408ce894"
+   "results_url": "https://www.powerof10.uk/Home/Results/883cc88d-e057-4d2c-b9ac-cdef408ce894",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2008,
@@ -771,7 +889,9 @@
    "meeting": "Bupa Great North Run Half Marathon",
    "venue": "Newcastle-South Shields",
    "position": "134",
-   "results_url": "https://www.powerof10.uk/Home/Results/c3bc7001-d3f8-442e-b7b6-b29f5ddb689e"
+   "results_url": "https://www.powerof10.uk/Home/Results/c3bc7001-d3f8-442e-b7b6-b29f5ddb689e",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2008,
@@ -784,7 +904,9 @@
    "meeting": "Liverpool Half Marathon",
    "venue": "Liverpool",
    "position": "208",
-   "results_url": "https://www.powerof10.uk/Home/Results/d0082a26-33f8-41e4-8fca-696c3a9426c4"
+   "results_url": "https://www.powerof10.uk/Home/Results/d0082a26-33f8-41e4-8fca-696c3a9426c4",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2008,
@@ -797,7 +919,9 @@
    "meeting": "25th Team Strides Lochaber Marathon",
    "venue": "Fort William",
    "position": "86",
-   "results_url": "https://www.powerof10.uk/Home/Results/918a1213-3fe3-4d2e-b8d7-0fe904efd5f5"
+   "results_url": "https://www.powerof10.uk/Home/Results/918a1213-3fe3-4d2e-b8d7-0fe904efd5f5",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2007,
@@ -810,7 +934,9 @@
    "meeting": "City of Manchester 10K",
    "venue": "Sportcity",
    "position": "191",
-   "results_url": "https://www.powerof10.uk/Home/Results/2b2ea0b8-7b34-4928-9b49-174c2010adaa"
+   "results_url": "https://www.powerof10.uk/Home/Results/2b2ea0b8-7b34-4928-9b49-174c2010adaa",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2007,
@@ -823,7 +949,9 @@
    "meeting": "Mizuno Trafford 10K",
    "venue": "Partington",
    "position": "193",
-   "results_url": "https://www.powerof10.uk/Home/Results/f557fae0-9408-4193-b8cb-ca7649560ecf"
+   "results_url": "https://www.powerof10.uk/Home/Results/f557fae0-9408-4193-b8cb-ca7649560ecf",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2007,
@@ -836,7 +964,9 @@
    "meeting": "Bupa Great North Run Half Marathon",
    "venue": "Newcastle-South Shields",
    "position": "416",
-   "results_url": "https://www.powerof10.uk/Home/Results/e7fb7e0f-7546-4e17-886a-c9eae99d615d"
+   "results_url": "https://www.powerof10.uk/Home/Results/e7fb7e0f-7546-4e17-886a-c9eae99d615d",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2007,
@@ -849,7 +979,9 @@
    "meeting": "Oldham Mayor's Half Marathon",
    "venue": "Oldham",
    "position": "51",
-   "results_url": "https://www.powerof10.uk/Home/Results/cbb4d25f-ad14-4721-8b37-19ab2b7aa81b"
+   "results_url": "https://www.powerof10.uk/Home/Results/cbb4d25f-ad14-4721-8b37-19ab2b7aa81b",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2007,
@@ -862,7 +994,9 @@
    "meeting": "New Forest Marathon",
    "venue": "New Milton",
    "position": "119",
-   "results_url": "https://www.powerof10.uk/Home/Results/d15fe5c8-09fb-4562-83b4-c0e2cd0dcaab"
+   "results_url": "https://www.powerof10.uk/Home/Results/d15fe5c8-09fb-4562-83b4-c0e2cd0dcaab",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2006,
@@ -875,7 +1009,9 @@
    "meeting": "Tatton Park 10K",
    "venue": "Knutsford",
    "position": "-",
-   "results_url": "https://www.powerof10.uk/Home/Results/70c75dbf-c213-4b83-82b5-eea72ecea721"
+   "results_url": "https://www.powerof10.uk/Home/Results/70c75dbf-c213-4b83-82b5-eea72ecea721",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2006,
@@ -888,7 +1024,9 @@
    "meeting": "Great North Run",
    "venue": "Newcastle-South Shields",
    "position": "1939",
-   "results_url": "https://www.powerof10.uk/Home/Results/762c2f31-3108-4530-a11b-1631f7285f20"
+   "results_url": "https://www.powerof10.uk/Home/Results/762c2f31-3108-4530-a11b-1631f7285f20",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2003,
@@ -901,7 +1039,9 @@
    "meeting": "Sheffield Half Marathon",
    "venue": "Sheffield",
    "position": "1037",
-   "results_url": "https://www.powerof10.uk/Home/Results/8b9afd0f-57a9-437a-893f-b08377d17330"
+   "results_url": "https://www.powerof10.uk/Home/Results/8b9afd0f-57a9-437a-893f-b08377d17330",
+   "category": "Senior",
+   "pos_age": null
   },
   {
    "year": 2001,
@@ -914,7 +1054,9 @@
    "meeting": "Swinton Half Marathon",
    "venue": "Swinton",
    "position": "77",
-   "results_url": "https://www.powerof10.uk/Home/Results/8f17be49-24b7-43c8-a099-57b3d24f063b"
+   "results_url": "https://www.powerof10.uk/Home/Results/8f17be49-24b7-43c8-a099-57b3d24f063b",
+   "category": "Senior",
+   "pos_age": null
   }
  ]
 }

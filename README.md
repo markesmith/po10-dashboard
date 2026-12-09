@@ -7,7 +7,7 @@ one row per event, a PB column, then the fastest time in each year. Every time l
 - `index.html` – the page (no build step; works on desktop and phone)
 - `data/results.json` – the results it shows
 - `refresh.html` – how to refresh, with a bookmarklet
-- `scripts/bookmarklet.js` – the bookmarklet's source
+- `scripts/bookmarklet.js` – the bookmarklet's source (also captures age category and position in age group)
 
 ## Refreshing
 
