@@ -1,17 +1,20 @@
-# Power of 10 – best performances by year
+# Race results – best performances by year
 
-A recreation of the old Power of 10 "best performances" matrix for
-[my profile](https://www.powerof10.uk/Home/Athlete/e4416253-e209-4dd4-8321-f2eeabde4825):
-one row per event, a PB column, then the fastest time in each year. Every time links to the race results on Power of 10.
+My road racing history, laid out like the old Power of 10 "best performances" matrix:
+one row per event, a PB column, then the fastest time in each year, plus every race
+grouped by age category. Times link to official race results where they are still online.
 
 - `index.html` – the page (no build step; works on desktop and phone)
-- `data/results.json` – the results it shows
-- `refresh.html` – how to refresh, with a bookmarklet
-- `scripts/bookmarklet.js` – the bookmarklet's source (also captures age category and position in age group)
+- `data/results.json` – every race; this is the only data the page uses
 
-## Refreshing
+## Adding a race
 
-Power of 10 needs a sign-in, so the data is refreshed by hand when new results appear:
-open the profile signed in, click the bookmarklet, and upload the downloaded `results.json` into `data/`.
-The bookmarklet reads only the year shown on the profile page (no extra requests to Power of 10)
-and merges it into the current `data/results.json` from this repo.
+Open the page, expand **Add a race**, fill in the form and press **Add race**.
+
+- With a GitHub token saved on the device (fine-grained, this repo only, *Contents: Read and write*),
+  the race is committed straight to `data/results.json`.
+- Without one, the race appears on the page and you can download the updated `results.json`
+  and upload it to `data/` on GitHub.
+
+The history up to December 2026 was originally collected from Power of 10; the page no longer
+depends on that site.

@@ -3,23 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Power of 10 – Best performances by year</title>
+<title>Race results – best performances by year</title>
 <style>
   :root {
     --bg: #faf9f7; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e6e3de;
-    --pb: #2f7d4a; --cur: rgba(0,0,0,.035); --link: #1f1e1c;
+    --pb: #2f7d4a; --cur: rgba(0,0,0,.035); --link: #1f1e1c; --bad: #b3261e; --accent: #2f7d4a;
     --ev-w: 7.6rem; --pb-w: 5rem;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #1b1a19; --panel: #242321; --fg: #f0eee9; --muted: #a29e96; --line: #3a3835; --pb: #6fcf8f; --cur: rgba(255,255,255,.04); --link: #f0eee9; }
+    :root { --bg: #1b1a19; --panel: #242321; --fg: #f0eee9; --muted: #a29e96; --line: #3a3835; --pb: #6fcf8f; --cur: rgba(255,255,255,.04); --link: #f0eee9; --bad: #f2a29b; --accent: #4fa86d; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
-  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
   h1 { font: 400 1.9rem/1.15 Georgia, "Times New Roman", serif; margin: 0; }
   .sub { color: var(--muted); margin: 4px 0 0; }
-  .profile { color: var(--fg); white-space: nowrap; text-underline-offset: 3px; }
   .latest { margin: 14px 0 20px; }
   .latest a { color: inherit; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
@@ -32,28 +30,55 @@
   .pbc { position: sticky; left: var(--ev-w); z-index: 2; background: var(--panel); min-width: var(--pb-w); border-right: 1px solid var(--line); font-weight: 600; }
   td a { color: var(--link); text-decoration: none; border-bottom: 1px dotted var(--muted); }
   td a:hover, td a:focus-visible { border-bottom-style: solid; }
-  td.is-pb a { color: var(--pb); font-weight: 600; }
+  td.is-pb, td.is-pb a { color: var(--pb); font-weight: 600; }
   .cur { background-image: linear-gradient(var(--cur), var(--cur)); }
   .note { color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+  .note a { color: inherit; }
   .key { color: var(--pb); font-weight: 600; }
-  details { margin-top: 32px; }
-  summary { cursor: pointer; font-size: 1.1rem; font-weight: 600; }
-  select { margin: 12px 0; font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+  .err { color: var(--bad); padding: 16px; }
+
+  /* add race */
+  .add { margin-top: 32px; }
+  .add summary { cursor: pointer; font-size: 1.1rem; font-weight: 600; }
+  .add form { margin-top: 12px; padding: 16px; display: grid; gap: 12px 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .add label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); font-weight: 600; min-width: 0; }
+  .add label input, .add label select { width: 100%; }
+  .add label.wide { grid-column: 1 / -1; }
+  .add input, .add select, select.flt { font: inherit; font-size: 15px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); min-width: 0; }
+  .add input[name=time]:invalid:not(:placeholder-shown), .add input[type=url]:invalid:not(:placeholder-shown) { border-color: var(--bad); }
+  .add .hint { font-weight: 400; }
+  .add .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  .btn.secondary { background: transparent; color: var(--fg); border-color: var(--line); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .msg { font-size: .9rem; }
+  .msg.ok { color: var(--pb); }
+  .msg.bad { color: var(--bad); }
+  .gh { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; font-size: .85rem; color: var(--muted); }
+  .gh summary { font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .gh .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+  .gh input { flex: 1 1 16rem; }
+  .gh ol { padding-left: 1.2rem; margin: 8px 0; }
+  .gh a { color: inherit; }
+
+  /* races list */
+  .races { margin-top: 32px; }
+  .races summary { cursor: pointer; font-size: 1.1rem; font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .group { margin-top: 18px; }
+  .group h3 { font-size: 1rem; margin: 0 0 6px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .group h3 .meta { color: var(--muted); font-weight: 400; font-size: .85rem; }
   .list th, .list td { text-align: left; }
   .list .t { text-align: right; }
   .list { table-layout: fixed; width: 100%; min-width: 40rem; }
   .list .c-date { width: 8rem; } .list .evc { width: 8.5rem; } .list .c-time { width: 5.5rem; }
   .list .c-pos { width: 4.5rem; } .list .c-age { width: 5rem; } .list .race { width: auto; padding-left: 20px; }
   .list td.race { white-space: normal; }
-  .err { color: #c0392b; padding: 16px; }
-  .catc { color: var(--muted); font-size: .8rem; }
-  .group { margin-top: 18px; }
-  .group h3 { font-size: 1rem; margin: 0 0 6px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-  .group h3 .meta { color: var(--muted); font-weight: 400; font-size: .85rem; }
   .est { color: var(--muted); }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  tr.new td { animation: flash 2.5s ease-out; }
+  @keyframes flash { from { background: rgba(47,125,74,.18); } to { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { tr.new td { animation: none; } }
   footer { color: var(--muted); font-size: .8rem; margin-top: 28px; }
-  footer a { color: inherit; }
   @media (max-width: 520px) {
     :root { --ev-w: 7.1rem; --pb-w: 4.4rem; }
     body { font-size: 14px; }
@@ -66,6 +91,7 @@
     .list .race { padding-left: 10px; }
     .list .dl { display: none; }
     .list .race small { display: block; color: var(--muted); }
+    .add form { grid-template-columns: 1fr 1fr; }
   }
   @media (min-width: 521px) { .list .race small, .list .ds { display: none; } }
 </style>
@@ -73,73 +99,112 @@
 <body>
 <main>
   <header>
-    <div>
-      <h1 id="name">Power of 10</h1>
-      <p class="sub"><span id="club"></span> · <span id="curcat"></span> · Road running bests by year</p>
-    </div>
-    <a class="profile" id="profile" href="https://www.powerof10.uk/Home/Athlete/e4416253-e209-4dd4-8321-f2eeabde4825" target="_blank" rel="noopener">Open my Power of 10 profile ↗</a>
+    <h1 id="name">Race results</h1>
+    <p class="sub"><span id="club"></span> · <span id="curcat"></span> · Road running bests by year</p>
   </header>
 
   <p class="latest" id="latest">Loading results…</p>
 
   <section class="card"><div class="scroll"><table id="matrix" aria-label="Best performance in each event by year"></table></div></section>
-  <p class="note"><span class="key">Green</span> marks the year a PB was set. Tap any time to open that race's results on Power of 10. Chip times are used where Power of 10 lists one, otherwise gun times. Scroll sideways for earlier years.</p>
+  <p class="note"><span class="key">Green</span> marks the year a PB was set. Times are chip times where the race recorded one, otherwise gun times. Times with a dotted underline link to the official race results; times without one have no results online. Scroll sideways for earlier years.</p>
 
-  <details open>
-    <summary>All races by age category</summary>
-    <div class="controls">
-      <select id="filter" aria-label="Event"></select>
-      <select id="catfilter" aria-label="Age category"></select>
+  <details class="add" id="add">
+    <summary>Add a race</summary>
+    <div class="card">
+      <form id="addform" novalidate>
+        <label>Date<input type="date" name="date" required></label>
+        <label>Event
+          <select name="event" required></select>
+        </label>
+        <label>Time <span class="hint">h:mm:ss or mm:ss</span><input name="time" required placeholder="e.g. 37:42" inputmode="numeric" pattern="^(\d{1,2}:)?\d{1,2}:\d{2}$" autocomplete="off"></label>
+        <label>Position<input name="position" type="number" min="1" inputmode="numeric" placeholder="optional"></label>
+        <label>Age position<input name="pos_age" type="number" min="1" inputmode="numeric" placeholder="optional"></label>
+        <label class="wide">Race<input name="meeting" required placeholder="e.g. Stockport 10" autocomplete="off"></label>
+        <label class="wide">Link to official results <span class="hint">optional</span><input name="results_link" type="url" placeholder="https://…" autocomplete="off"></label>
+        <div class="actions">
+          <button class="btn" type="submit" id="savebtn">Add race</button>
+          <button class="btn secondary" type="button" id="dlbtn" hidden>Download results.json</button>
+          <span class="msg" id="addmsg" role="status"></span>
+        </div>
+        <details class="gh" id="ghbox">
+          <summary id="ghsum">Saving to GitHub: not set up on this device</summary>
+          <p>To save new races permanently from this page (on any device), give it a GitHub token that can only edit this repo. You only need to do this once per device; the token stays in this browser.</p>
+          <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+            <li>Repository access: <b>Only select repositories</b> → <b>po10-dashboard</b>.</li>
+            <li>Permissions → Repository → <b>Contents: Read and write</b>. Generate, then copy it.</li>
+          </ol>
+          <div class="row">
+            <input id="tokenin" type="password" placeholder="Paste token (github_pat_…)" autocomplete="off">
+            <button class="btn secondary" type="button" id="tokensave">Save token</button>
+            <button class="btn secondary" type="button" id="tokenclear" hidden>Forget token</button>
+          </div>
+          <p>Without a token, “Add race” shows the race straight away and gives you an updated <code>results.json</code> to upload to the repo's <a href="https://github.com/markesmith/po10-dashboard/upload/main/data" target="_blank" rel="noopener">data folder</a>.</p>
+        </details>
+      </form>
     </div>
-    <div id="groups"></div>
-    <p class="note"><span class="key">Green</span> times are PBs. “Age pos” is your position in your age category, as listed on Power of 10. A dash means it hasn't been captured yet; see <a href="refresh.html#backfill">How to refresh</a>.</p>
   </details>
 
-  <footer><span id="updated"></span> <a href="refresh.html">How to refresh</a></footer>
+  <details class="races" open>
+    <summary>All races by age category</summary>
+    <div class="controls">
+      <select class="flt" id="filter" aria-label="Event"></select>
+      <select class="flt" id="catfilter" aria-label="Age category"></select>
+    </div>
+    <div id="groups"></div>
+    <p class="note"><span class="key">Green</span> times are PBs. “Age pos” is your position in your age category; a dash means it wasn't recorded.</p>
+  </details>
+
+  <footer id="updated"></footer>
 </main>
 
 <script>
+const REPO = 'markesmith/po10-dashboard', PATH = 'data/results.json', BRANCH = 'main';
 const EVENTS = ['parkrun', '5 km', '10 km', '10 mi', 'Half marathon', '20 mi', 'Marathon'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+let DATA = null, lastAdded = null;
+
 const el = (tag, props = {}, text) => { const e = document.createElement(tag); Object.assign(e, props); if (text != null) e.textContent = text; return e; };
 const safe = (u) => /^https?:\/\//.test(u || '');
 const when = (r) => { const d = new Date(r.date + ' UTC'); return isNaN(d) ? 0 : d.getTime(); };
-const raceLink = (r, text) => {
-  if (!r || !safe(r.results_url)) return document.createTextNode(text);
-  const a = el('a', { href: r.results_url, target: '_blank', rel: 'noopener', title: r.meeting + ', ' + r.date }, text);
-  a.setAttribute('aria-label', text + ', ' + r.meeting + ', ' + r.date);
+const timeLink = (r, text) => {
+  if (!r || !safe(r.results_link)) return document.createTextNode(text);
+  const a = el('a', { href: r.results_link, target: '_blank', rel: 'noopener', title: 'Official results: ' + r.meeting + ', ' + r.date }, text);
+  a.setAttribute('aria-label', text + ', official results for ' + r.meeting + ', ' + r.date);
   return a;
 };
-// Category order: youngest first in age = Senior, then V35, V40...; display newest (oldest age) first.
 const catAge = (c) => c === 'Senior' ? 0 : (parseInt(String(c).replace(/\D/g, ''), 10) || 0);
 const catName = (c) => c === 'Senior' ? 'Senior' : String(c).replace(/^V(\d+)$/, 'V$1 (Veteran $1)');
+const catFor = (year, a) => { if (!a.birth_year) return null; const age = year - a.birth_year; return age < 35 ? 'Senior' : 'V' + Math.floor(age / 5) * 5; };
+const tsec = (t) => t.split(':').reduce((s, p) => s * 60 + Number(p), 0);
+const fmtTime = (s) => {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60, p = (n) => String(n).padStart(2, '0');
+  // Under 100 minutes shows as minutes:seconds (e.g. 88:03), as in the existing records.
+  return s < 6000 ? Math.floor(s / 60) + ':' + p(x) : h + ':' + p(m) + ':' + p(x);
+};
+const sortRows = (rows) => rows.sort((x, y) => when(y) - when(x));
 
 function render(data) {
+  DATA = data;
   const rows = data.rows;
   const a = data.athlete || {};
   const catOfYear = (y) => {
     const inYear = rows.filter((r) => Number(r.year) === y && r.category);
-    if (inYear.length) return inYear[inYear.length - 1].category;
-    if (!a.birth_year) return '';
-    const age = y - a.birth_year;
-    return age < 35 ? 'Senior' : 'V' + Math.floor(age / 5) * 5;
+    return inYear.length ? inYear[0].category : (catFor(y, a) || '');
   };
-  if (a.name) { document.getElementById('name').textContent = a.name; document.title = a.name + ' – Power of 10 bests by year'; }
-  if (a.club) document.getElementById('club').textContent = a.club;
-  if (safe(a.profile_url)) document.getElementById('profile').href = a.profile_url;
+  if (a.name) { document.getElementById('name').textContent = a.name; document.title = a.name + ' – race results, best performances by year'; }
+  document.getElementById('club').textContent = a.club || '';
   const nowYear = new Date().getFullYear();
   document.getElementById('curcat').textContent = catName(catOfYear(nowYear));
 
-  // latest
-  const latest = [...rows].sort((x, y) => when(y) - when(x))[0];
+  const latest = sortRows([...rows])[0];
   const lp = document.getElementById('latest');
   lp.replaceChildren();
-  if (latest) lp.append('Latest result: ' + latest.event + ' in ', el('b', {}, latest.time), ' at ', raceLink(latest, latest.meeting), ', ' + latest.date + (latest.category ? ' (' + latest.category + ')' : '') + '.');
+  if (latest) lp.append('Latest result: ' + latest.event + ' in ', el('b', {}, latest.time), ' at ' + latest.meeting + ', ' + latest.date + (latest.category ? ' (' + latest.category + ')' : '') + '.');
 
-  // best per event/year, and PB
   const best = {}, pb = {};
   for (const r of rows) {
-    const s = Number(r.seconds);
-    const k = r.event + '|' + r.year;
+    const s = Number(r.seconds), k = r.event + '|' + r.year;
     if (!best[k] || s < Number(best[k].seconds)) best[k] = r;
     if (!pb[r.event] || s < Number(pb[r.event].seconds)) pb[r.event] = r;
   }
@@ -148,8 +213,7 @@ function render(data) {
   // year matrix
   const t = document.getElementById('matrix');
   t.replaceChildren();
-  const th = t.createTHead();
-  const hr = th.insertRow();
+  const hr = t.createTHead().insertRow();
   hr.append(el('th', { scope: 'col', className: 'ev' }, 'Event'), el('th', { scope: 'col', className: 'pbc' }, 'PB'));
   for (const y of years) hr.append(el('th', { scope: 'col', className: y === nowYear ? 'cur' : '' }, String(y)));
   const tb = t.createTBody();
@@ -157,31 +221,30 @@ function render(data) {
     const tr = tb.insertRow();
     tr.append(el('th', { scope: 'row', className: 'ev' }, e));
     const pc = tr.insertCell(); pc.className = 'pbc';
-    if (pb[e]) pc.append(raceLink(pb[e], pb[e].time));
+    if (pb[e]) pc.append(timeLink(pb[e], pb[e].time));
     for (const y of years) {
       const td = tr.insertCell();
       if (y === nowYear) td.classList.add('cur');
       const r = best[e + '|' + y];
-      if (r) { td.append(raceLink(r, r.time)); if (r === pb[e]) td.classList.add('is-pb'); }
+      if (r) { td.append(timeLink(r, r.time)); if (r === pb[e]) td.classList.add('is-pb'); }
     }
   }
 
-  // categories present
+  // races grouped by category
   const cats = [...new Set(rows.map((r) => r.category).filter(Boolean))].sort((x, y) => catAge(y) - catAge(x));
   const yearsOf = (c) => { const ys = rows.filter((r) => r.category === c).map((r) => Number(r.year)); return [Math.min(...ys), Math.max(...ys)]; };
-
-  // races grouped by category
-  const sel = document.getElementById('filter');
+  const sel = document.getElementById('filter'), csel = document.getElementById('catfilter');
+  const keepE = sel.value, keepC = csel.value;
   sel.replaceChildren(new Option('All events', ''), ...EVENTS.map((e) => new Option(e, e)));
-  const csel = document.getElementById('catfilter');
   csel.replaceChildren(new Option('All categories', ''), ...cats.map((c) => new Option(catName(c), c)));
+  sel.value = keepE; csel.value = cats.includes(keepC) ? keepC : '';
   const drawGroups = () => {
     const f = sel.value, fc = csel.value;
     const box = document.getElementById('groups');
     box.replaceChildren();
     for (const c of cats) {
       if (fc && c !== fc) continue;
-      const list = rows.filter((r) => r.category === c && (!f || r.event === f)).sort((x, y) => when(y) - when(x));
+      const list = sortRows(rows.filter((r) => r.category === c && (!f || r.event === f)));
       if (!list.length) continue;
       const [lo, hi] = yearsOf(c);
       const g = el('section', { className: 'group' });
@@ -191,16 +254,18 @@ function render(data) {
       const card = el('div', { className: 'card' }), sc = el('div', { className: 'scroll' });
       const lt = el('table', { className: 'list' });
       lt.setAttribute('aria-label', catName(c) + ' races');
-      const hh = lt.createTHead().insertRow();
-      hh.append(el('th', { className: 'c-date' }, 'Date'), el('th', { className: 'evc' }, 'Event'), el('th', { className: 't c-time' }, 'Time'), el('th', { className: 't c-pos' }, 'Pos'), el('th', { className: 't c-age' }, 'Age pos'), el('th', { className: 'race' }, 'Race'));
+      lt.createTHead().insertRow().append(
+        el('th', { className: 'c-date' }, 'Date'), el('th', { className: 'evc' }, 'Event'), el('th', { className: 't c-time' }, 'Time'),
+        el('th', { className: 't c-pos' }, 'Pos'), el('th', { className: 't c-age' }, 'Age pos'), el('th', { className: 'race' }, 'Race'));
       const b = lt.createTBody();
       for (const r of list) {
         const tr = b.insertRow();
+        if (r === lastAdded) tr.className = 'new';
         tr.insertCell().append(el('span', { className: 'dl' }, r.date), el('span', { className: 'ds' }, r.date.replace(/ (\d\d)(\d\d)$/, ' $2')));
         const ec = tr.insertCell(); ec.className = 'evc'; ec.textContent = r.event;
-        const tc = tr.insertCell(); tc.className = 't'; tc.append(raceLink(r, r.time)); if (r === pb[r.event]) tc.classList.add('is-pb');
-        const p1 = tr.insertCell(); p1.className = 't'; p1.textContent = r.position || '';
-        const p2 = tr.insertCell(); p2.className = 't'; p2.textContent = r.pos_age ? r.pos_age : '–'; if (!r.pos_age) p2.classList.add('est');
+        const tc = tr.insertCell(); tc.className = 't'; tc.append(timeLink(r, r.time)); if (r === pb[r.event]) tc.classList.add('is-pb');
+        const p1 = tr.insertCell(); p1.className = 't'; p1.textContent = r.position || '–'; if (!r.position) p1.classList.add('est');
+        const p2 = tr.insertCell(); p2.className = 't'; p2.textContent = r.pos_age || '–'; if (!r.pos_age) p2.classList.add('est');
         const rc = tr.insertCell(); rc.className = 'race'; rc.append(r.meeting, el('small', {}, r.event));
       }
       sc.append(lt); card.append(sc); g.append(card); box.append(g);
@@ -210,20 +275,119 @@ function render(data) {
   sel.onchange = drawGroups; csel.onchange = drawGroups;
   drawGroups();
 
-  const parts = [];
   if (data.updated) {
     const d = new Date(data.updated);
-    parts.push('Data collected from Power of 10 on ' + d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' }) + '.');
+    document.getElementById('updated').textContent = 'Last updated ' + d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' }) + '.';
   }
-  if (a.category_note) parts.push(a.category_note);
-  document.getElementById('updated').textContent = parts.join(' ');
 }
 
-fetch('data/results.json', { cache: 'no-cache' })
+/* ---------- adding a race ---------- */
+const form = document.getElementById('addform');
+const msg = (text, kind) => { const m = document.getElementById('addmsg'); m.textContent = text; m.className = 'msg' + (kind ? ' ' + kind : ''); };
+form.event.replaceChildren(...EVENTS.map((e) => new Option(e, e)));
+form.event.value = '10 km';
+form.date.max = new Date().toISOString().slice(0, 10);
+
+const store = { get: () => { try { return localStorage.getItem('gh_token') || ''; } catch (e) { return ''; } },
+  set: (v) => { try { v ? localStorage.setItem('gh_token', v) : localStorage.removeItem('gh_token'); } catch (e) {} } };
+const showToken = () => {
+  const has = !!store.get();
+  document.getElementById('ghsum').textContent = has ? 'Saving to GitHub: set up on this device' : 'Saving to GitHub: not set up on this device';
+  document.getElementById('tokenclear').hidden = !has;
+  document.getElementById('savebtn').textContent = has ? 'Add race and save' : 'Add race';
+};
+document.getElementById('tokensave').onclick = () => {
+  const v = document.getElementById('tokenin').value.trim();
+  if (!v) return;
+  store.set(v); document.getElementById('tokenin').value = ''; showToken();
+  document.getElementById('ghbox').open = false;
+  msg('Token saved on this device.', 'ok');
+};
+document.getElementById('tokenclear').onclick = () => { store.set(''); showToken(); msg('Token removed from this device.'); };
+showToken();
+
+function buildRow() {
+  const f = form;
+  const errs = [];
+  const d = f.date.value ? new Date(f.date.value + 'T00:00:00Z') : null;
+  if (!d || isNaN(d)) errs.push('a date');
+  else if (d > new Date()) errs.push('a date that isn\'t in the future');
+  const tm = f.time.value.trim();
+  if (!/^(\d{1,2}:)?\d{1,2}:\d{2}$/.test(tm) || tm.split(':').slice(1).some((p) => Number(p) > 59)) errs.push('a time like 37:42 or 1:23:45');
+  const meeting = f.meeting.value.trim();
+  if (!meeting) errs.push('the race name');
+  const link = f.results_link.value.trim();
+  if (link && !safe(link)) errs.push('a results link starting with https://');
+  if (errs.length) { msg('Please enter ' + errs.join(', ') + '.', 'bad'); return null; }
+  const secs = tsec(tm), year = d.getUTCFullYear();
+  const a = (DATA && DATA.athlete) || {};
+  return {
+    year, event: f.event.value, time: fmtTime(secs), seconds: secs, gun: fmtTime(secs), chip: null,
+    date: d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + year,
+    meeting, position: f.position.value ? String(Number(f.position.value)) : null,
+    pos_age: f.pos_age.value ? String(Number(f.pos_age.value)) : null,
+    category: catFor(year, a), results_link: link || null
+  };
+}
+
+const b64enc = (s) => { const b = new TextEncoder().encode(s); let x = ''; for (const c of b) x += String.fromCharCode(c); return btoa(x); };
+const b64dec = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+async function saveToGitHub(row) {
+  const token = store.get();
+  const api = 'https://api.github.com/repos/' + REPO + '/contents/' + PATH;
+  const hdr = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  const cur = await fetch(api + '?ref=' + BRANCH, { headers: hdr, cache: 'no-store' });
+  if (cur.status === 401 || cur.status === 403 || cur.status === 404) throw new Error('GitHub refused the token (' + cur.status + '). Check it has Contents: Read and write on po10-dashboard.');
+  if (!cur.ok) throw new Error('Could not read the data file from GitHub (' + cur.status + ').');
+  const j = await cur.json();
+  const remote = JSON.parse(b64dec(j.content));
+  remote.rows.push(row); sortRows(remote.rows);
+  remote.updated = new Date().toISOString();
+  const put = await fetch(api, { method: 'PUT', headers: hdr, body: JSON.stringify({
+    message: 'Add ' + row.event + ' ' + row.time + ' – ' + row.meeting + ', ' + row.date, content: b64enc(JSON.stringify(remote, null, 1)), sha: j.sha, branch: BRANCH }) });
+  if (!put.ok) throw new Error('GitHub did not save it (' + put.status + '). Try again in a moment.');
+  return remote;
+}
+
+function download() {
+  const blob = new Blob([JSON.stringify(DATA, null, 1)], { type: 'application/json' });
+  const a = el('a', { href: URL.createObjectURL(blob), download: 'results.json' });
+  document.body.append(a); a.click(); a.remove();
+}
+document.getElementById('dlbtn').onclick = download;
+
+form.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (!DATA) return;
+  const row = buildRow();
+  if (!row) return;
+  const dup = DATA.rows.some((r) => r.date === row.date && r.event === row.event && r.seconds === row.seconds);
+  if (dup) { msg('That race is already in the list.', 'bad'); return; }
+  const btn = document.getElementById('savebtn');
+  btn.disabled = true;
+  try {
+    if (store.get()) {
+      msg('Saving to GitHub…');
+      const saved = await saveToGitHub(row);
+      lastAdded = saved.rows.find((r) => r.date === row.date && r.event === row.event && r.seconds === row.seconds) || null;
+      render(saved);
+      msg('Saved. ' + row.event + ' ' + row.time + ' is now in ' + row.year + (row.category ? ' and the ' + row.category + ' list' : '') + '. The public page updates within a minute or two.', 'ok');
+    } else {
+      DATA.rows.push(row); sortRows(DATA.rows); DATA.updated = new Date().toISOString();
+      lastAdded = row; render(DATA);
+      document.getElementById('dlbtn').hidden = false;
+      msg('Added on this page only. Download results.json and upload it to the repo\'s data folder to keep it, or set up saving below.', 'ok');
+    }
+    form.reset(); form.event.value = row.event;
+  } catch (e) {
+    msg(e.message || String(e), 'bad');
+  } finally { btn.disabled = false; }
+});
+
+fetch(PATH, { cache: 'no-cache' })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(render)
-  .catch((e) => {
-    console.error(e);
+  .catch(() => {
     document.getElementById('latest').replaceChildren();
     document.getElementById('matrix').replaceChildren(el('caption', { className: 'err' }, 'Could not load the results file.'));
   });
