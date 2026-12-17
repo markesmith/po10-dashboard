@@ -133,6 +133,7 @@
           <p>To save new races permanently from this page (on any device), give it a GitHub token that can only edit this repo. You only need to do this once per device; the token stays in this browser.</p>
           <ol>
             <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+            <li>Expiration: pick a date (e.g. a year ahead). <b>“No expiration” fails</b> with a GitHub error.</li>
             <li>Repository access: <b>Only select repositories</b> → <b>po10-dashboard</b>.</li>
             <li>Permissions → Repository → <b>Contents: Read and write</b>. Generate, then copy it.</li>
           </ol>
@@ -340,7 +341,7 @@ async function saveToGitHub(row) {
   const api = 'https://api.github.com/repos/' + REPO + '/contents/' + PATH;
   const hdr = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   const cur = await fetch(api + '?ref=' + BRANCH, { headers: hdr, cache: 'no-store' });
-  if (cur.status === 401 || cur.status === 403 || cur.status === 404) throw new Error('GitHub refused the token (' + cur.status + '). Check it has Contents: Read and write on po10-dashboard.');
+  if (cur.status === 401 || cur.status === 403 || cur.status === 404) throw new Error('GitHub refused the token (' + cur.status + '). It may have expired, or lack Contents: Read and write on po10-dashboard. Create a new one under “Saving to GitHub”.');
   if (!cur.ok) throw new Error('Could not read the data file from GitHub (' + cur.status + ').');
   const j = await cur.json();
   const remote = JSON.parse(b64dec(j.content));
