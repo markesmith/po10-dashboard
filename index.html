@@ -70,10 +70,10 @@
   .group h3 .meta { color: var(--muted); font-weight: 400; font-size: .85rem; }
   .list th, .list td { text-align: left; }
   .list .t { text-align: right; }
-  .list { table-layout: fixed; width: 100%; min-width: 40rem; }
+  .list { table-layout: fixed; width: 100%; min-width: 44rem; }
   .list .c-date { width: 8rem; } .list .evc { width: 8.5rem; } .list .c-time { width: 5.5rem; }
-  .list .c-pos { width: 4.5rem; } .list .c-age { width: 5rem; } .list .race { width: auto; padding-left: 20px; }
-  .list td.race { white-space: normal; }
+  .list .c-pos { width: 4.5rem; } .list .c-age { width: 5rem; } .list .c-cat { width: 4.5rem; } .list .race { width: auto; padding-left: 20px; }
+  .list td.race { white-space: normal; overflow-wrap: anywhere; }
   .est { color: var(--muted); }
   tr.new td { animation: flash 2.5s ease-out; }
   @keyframes flash { from { background: rgba(47,125,74,.18); } to { background: transparent; } }
@@ -84,10 +84,12 @@
     body { font-size: 14px; }
     th, td { padding: 8px 9px; }
     h1 { font-size: 1.6rem; }
-    .list th, .list td { padding: 8px 6px; }
+    .list th, .list td { padding: 8px 4px; }
     .list .evc { display: none; }
     .list { min-width: 0; }
-    .list .c-date { width: 4.9rem; } .list .c-time { width: 4.4rem; } .list .c-pos { width: 3.2rem; } .list .c-age { width: 3.6rem; }
+    .list { font-size: 13px; }
+    .list th { white-space: normal; line-height: 1.15; vertical-align: bottom; }
+    .list .c-date { width: 64px; } .list .c-time { width: 60px; } .list .c-pos { width: 40px; } .list .c-age { width: 38px; } .list .c-cat { width: 38px; }
     .list .race { padding-left: 10px; }
     .list .dl { display: none; }
     .list .race small { display: block; color: var(--muted); }
@@ -146,13 +148,13 @@
   </details>
 
   <details class="races" open>
-    <summary>All races by age category</summary>
+    <summary>All races by year</summary>
     <div class="controls">
       <select class="flt" id="filter" aria-label="Event"></select>
       <select class="flt" id="catfilter" aria-label="Age category"></select>
     </div>
     <div id="groups"></div>
-    <p class="note"><span class="key">Green</span> times are PBs. “Age pos” is your position in your age category; a dash means it wasn't recorded.</p>
+    <p class="note"><span class="key">Green</span> times are PBs. “Age pos” is your position in your age category and “Cat” is the category you raced in (SEN = Senior, V35 and up = Veteran); a dash means it wasn't recorded.</p>
   </details>
 
   <footer id="updated"></footer>
@@ -174,6 +176,7 @@ const timeLink = (r, text) => {
   return a;
 };
 const catAge = (c) => c === 'Senior' ? 0 : (parseInt(String(c).replace(/\D/g, ''), 10) || 0);
+const catShort = (c) => !c ? '–' : c === 'Senior' ? 'SEN' : c;
 const catName = (c) => c === 'Senior' ? 'Senior' : String(c).replace(/^V(\d+)$/, 'V$1 (Veteran $1)');
 const catFor = (year, a) => { if (!a.birth_year) return null; const age = year - a.birth_year; return age < 35 ? 'Senior' : 'V' + Math.floor(age / 5) * 5; };
 const tsec = (t) => t.split(':').reduce((s, p) => s * 60 + Number(p), 0);
@@ -230,9 +233,8 @@ function render(data) {
     }
   }
 
-  // races grouped by category
+  // races grouped by year
   const cats = [...new Set(rows.map((r) => r.category).filter(Boolean))].sort((x, y) => catAge(y) - catAge(x));
-  const yearsOf = (c) => { const ys = rows.filter((r) => r.category === c).map((r) => Number(r.year)); return [Math.min(...ys), Math.max(...ys)]; };
   const sel = document.getElementById('filter'), csel = document.getElementById('catfilter');
   const keepE = sel.value, keepC = csel.value;
   sel.replaceChildren(new Option('All events', ''), ...EVENTS.map((e) => new Option(e, e)));
@@ -242,21 +244,21 @@ function render(data) {
     const f = sel.value, fc = csel.value;
     const box = document.getElementById('groups');
     box.replaceChildren();
-    for (const c of cats) {
-      if (fc && c !== fc) continue;
-      const list = sortRows(rows.filter((r) => r.category === c && (!f || r.event === f)));
+    const raceYears = [...new Set(rows.map((r) => Number(r.year)))].sort((x, y) => y - x);
+    for (const y of raceYears) {
+      const list = sortRows(rows.filter((r) => Number(r.year) === y && (!f || r.event === f) && (!fc || r.category === fc)));
       if (!list.length) continue;
-      const [lo, hi] = yearsOf(c);
-      const g = el('section', { className: 'group' });
-      const h = el('h3', {}, catName(c));
-      h.append(el('span', { className: 'meta' }, (lo === hi ? lo : lo + '–' + hi) + ' · ' + list.length + (list.length === 1 ? ' race' : ' races')));
+      const g = el('section', { className: 'group', id: 'year-' + y });
+      const h = el('h3', {}, String(y));
+      h.append(el('span', { className: 'meta' }, list.length + (list.length === 1 ? ' race' : ' races')));
       g.append(h);
       const card = el('div', { className: 'card' }), sc = el('div', { className: 'scroll' });
       const lt = el('table', { className: 'list' });
-      lt.setAttribute('aria-label', catName(c) + ' races');
+      lt.setAttribute('aria-label', y + ' races');
       lt.createTHead().insertRow().append(
         el('th', { className: 'c-date' }, 'Date'), el('th', { className: 'evc' }, 'Event'), el('th', { className: 't c-time' }, 'Time'),
-        el('th', { className: 't c-pos' }, 'Pos'), el('th', { className: 't c-age' }, 'Age pos'), el('th', { className: 'race' }, 'Race'));
+        el('th', { className: 't c-pos' }, 'Pos'), el('th', { className: 't c-age' }, 'Age pos'), el('th', { className: 'c-cat' }, 'Cat'),
+        el('th', { className: 'race' }, 'Race'));
       const b = lt.createTBody();
       for (const r of list) {
         const tr = b.insertRow();
@@ -266,6 +268,7 @@ function render(data) {
         const tc = tr.insertCell(); tc.className = 't'; tc.append(timeLink(r, r.time)); if (r === pb[r.event]) tc.classList.add('is-pb');
         const p1 = tr.insertCell(); p1.className = 't'; p1.textContent = r.position || '–'; if (!r.position) p1.classList.add('est');
         const p2 = tr.insertCell(); p2.className = 't'; p2.textContent = r.pos_age || '–'; if (!r.pos_age) p2.classList.add('est');
+        const cc = tr.insertCell(); cc.className = 'c-cat'; cc.textContent = catShort(r.category); if (!r.category) cc.classList.add('est');
         const rc = tr.insertCell(); rc.className = 'race'; rc.append(r.meeting, el('small', {}, r.event));
       }
       sc.append(lt); card.append(sc); g.append(card); box.append(g);
@@ -371,7 +374,7 @@ form.addEventListener('submit', async (ev) => {
       const saved = await saveToGitHub(row);
       lastAdded = saved.rows.find((r) => r.date === row.date && r.event === row.event && r.seconds === row.seconds) || null;
       render(saved);
-      msg('Saved. ' + row.event + ' ' + row.time + ' is now in ' + row.year + (row.category ? ' and the ' + row.category + ' list' : '') + '. The public page updates within a minute or two.', 'ok');
+      msg('Saved. ' + row.event + ' ' + row.time + ' is now in ' + row.year + (row.category ? ' (' + catShort(row.category) + ')' : '') + '. The public page updates within a minute or two.', 'ok');
     } else {
       DATA.rows.push(row); sortRows(DATA.rows); DATA.updated = new Date().toISOString();
       lastAdded = row; render(DATA);
